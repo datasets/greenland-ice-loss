@@ -51,7 +51,7 @@
     {
       "name": "yearly-change",
       "title": "Greenland has lost ice every year since 1998, about 190 billion tonnes a year on average",
-      "description": "Ice gained (above zero) or lost (below zero) each year, with the error as thin lines. The grey years are estimates from weather records and ice cores, with bigger errors.",
+      "description": "Ice gained (above zero) or lost (below zero) each year, with the error as thin lines. In six years since 1998 the loss was smaller than its error. The grey years are estimates from weather records and ice cores, with bigger errors.",
       "resources": [
         "greenland-ice-loss-by-year"
       ],
@@ -318,7 +318,7 @@
     {
       "name": "surface-and-coast",
       "title": "Greenland loses about 470 billion tonnes of ice a year at the coast, and snowfall minus melt adds back only about 310 billion",
-      "description": "Averages for 1998 to 2025. The shaded gap is most of what the ice sheet loses each year. Melting underneath takes about another 24 billion tonnes.",
+      "description": "Averages for 1998 to 2025. The shaded gap is, on average, most of what the ice sheet loses. Melting underneath takes about another 24 billion tonnes.",
       "resources": [
         "greenland-ice-loss-by-year"
       ],
@@ -377,7 +377,12 @@
               "y2": {
                 "field": "low"
               }
-            }
+            },
+            "transform": [
+              {
+                "filter": "datum.yr >= 1998"
+              }
+            ]
           },
           {
             "transform": [

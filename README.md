@@ -1,4 +1,4 @@
-Greenland has lost ice every year since 1998, about 5,300 billion tonnes in all. That is enough to raise the world's seas by about 15 millimetres. The newest full year is 2025, when it lost about 120 billion tonnes.
+Greenland has lost ice every year since 1998, on best estimates, about 5,300 billion tonnes in all. That is enough to raise the world's seas by about 15 millimetres. The newest full year is 2025, when it lost about 120 billion tonnes.
 
 ## What stands out
 
@@ -9,14 +9,14 @@ Greenland has lost ice every year since 1998, about 5,300 billion tonnes in all.
 
 ## Data
 
-`data/greenland-ice-loss.csv` has one row per year from 1840, in billion tonnes, with an error beside every figure. In `change_gt` a gain is positive and a loss negative. The two loss columns are positive: change = surface - coast - base.
+`data/greenland-ice-loss.csv` has one row per year from 1840, in billion tonnes, with an error beside every figure. In `change_gt` a gain is positive and a loss negative. The two loss columns are positive: change = surface - coast - base. The surface is snowfall minus melt, the coast is icebergs plus melting where glaciers meet the sea, and the base is melting under the ice, from the ground's heat, friction and meltwater.
 
-[Ice Sheet Mass](https://datahub.io/core/ice-sheet-mass) weighs Greenland and Antarctica month by month from 2002, through their pull on satellites. This record adds up snow coming in and ice and water going out, so it goes back further and shows why the ice is changing. For 2003 to 2025 the two are about 5% apart: 4,600 billion tonnes lost by satellite, 4,800 billion here. Single years differ more, by 140 billion in 2016.
+[Ice Sheet Mass](https://datahub.io/core/ice-sheet-mass) weighs Greenland and Antarctica month by month from 2002, through their pull on satellites. This record adds up snow coming in and ice and water going out, so it goes back further and shows why the ice is changing. From January 2003 to the end of 2025 satellites give 4,600 billion tonnes lost and this record 4,800 billion. The real gap is probably wider, because the satellite figure also takes in Greenland's separate glaciers. Single years differ more, by 140 billion in 2016.
 
 ## Caveats
 
-- **Years before 1986 are reconstructed, not measured.** Their errors average about 145 billion tonnes either way, often more than the change itself. The biggest loss in the file, 515 billion tonnes in 1931, is one of these.
-- **The total since 1998 is uncertain.** The error is about 530 billion tonnes if each year's is independent. The authors warn that the coast error is probably the same every year, which would make it about 1,800 billion.
+- **Years before 1986 are reconstructed** from weather records and ice cores. Later years combine three weather models with satellite measurements at the coast. Their errors average about 145 billion tonnes either way, often more than the change itself. The biggest loss in the file, 515 billion tonnes in 1931, is one of these. The 2021 paper names 2012 as the lowest year, because it smoothed the older ones.
+- **The total since 1998 is uncertain.** The error is about 530 billion tonnes if each year's is independent. The authors warn that the coast error is probably the same every year, which would make it about 1,800 billion. In sea level that is 13 to 16 millimetres, or 10 to 20.
 - **Six years since 1998 lost less than their error:** 1999, 2000, 2001, 2017, 2018 and 2022.
 - **The surface error is too small in heavy-melt years from 1986.** It is a share of the net figure, which shrinks when snowfall and melt nearly cancel.
 - **Only the main ice sheet is counted.** Greenland's separate glaciers and ice caps are left out, though satellites can't fully tell them apart.
