@@ -1,0 +1,539 @@
+{
+  "name": "greenland-ice-loss",
+  "title": "Greenland Ice Loss by Year since 1840",
+  "description": "Greenland has lost ice every year since 1998, about 5,300 billion tonnes in all, enough to raise the world's seas by about 15 millimetres. Its yearly gain or loss since 1840, split into snowfall and melt at the surface, icebergs at the coast and melting from below.",
+  "keywords": [
+    "greenland ice loss by year",
+    "greenland ice sheet mass balance",
+    "how much ice has greenland lost",
+    "greenland ice melt since 1840",
+    "greenland sea level rise contribution",
+    "greenland iceberg discharge",
+    "greenland surface mass balance",
+    "is greenland losing ice",
+    "greenland ice sheet data csv"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Source: PROMICE mass balance product, GEUS.",
+      "path": "https://doi.org/10.22008/FK2/OHI23Z"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Geological Survey of Denmark and Greenland (GEUS), Greenland ice sheet mass balance from 1840 through next week (Larsen et al.), yearly file",
+      "path": "https://thredds.geus.dk/thredds/catalog/MassBalance/catalog.html"
+    },
+    {
+      "title": "Mankoff et al. (2021), Greenland ice sheet mass balance from 1840 through next week, Earth System Science Data 13, 5001-5025",
+      "path": "https://doi.org/10.5194/essd-13-5001-2021"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 550,
+    "gate": {
+      "resources": {
+        "greenland-ice-loss-by-year": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 186
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "views": [
+    {
+      "name": "yearly-change",
+      "title": "Greenland has lost ice every year since 1998, about 190 billion tonnes a year on average",
+      "description": "Ice gained (above zero) or lost (below zero) each year, with the error as thin lines. The grey years are estimates from weather records and ice cores, with bigger errors.",
+      "resources": [
+        "greenland-ice-loss-by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.change_gt)",
+            "as": "v"
+          },
+          {
+            "calculate": "toNumber(datum.change_error_gt)",
+            "as": "e"
+          },
+          {
+            "calculate": "datum.v - datum.e",
+            "as": "lo"
+          },
+          {
+            "calculate": "datum.v + datum.e",
+            "as": "hi"
+          },
+          {
+            "calculate": "datum.yr - 0.38",
+            "as": "x0"
+          },
+          {
+            "calculate": "datum.yr + 0.38",
+            "as": "x1"
+          },
+          {
+            "calculate": "datum.yr < 1986 ? 'Reconstructed, 1840 to 1985' : 'Models and satellites, since 1986'",
+            "as": "kind"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#bcc2cc",
+              "strokeWidth": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domainMin": 1838,
+                  "nice": false,
+                  "zero": false
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "grid": false,
+                  "tickCount": 10
+                }
+              },
+              "y": {
+                "field": "lo",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    -700,
+                    400
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Ice gained or lost, billion tonnes a year",
+                  "values": [
+                    -600,
+                    -400,
+                    -200,
+                    0,
+                    200,
+                    400
+                  ]
+                }
+              },
+              "y2": {
+                "field": "hi"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "rect"
+            },
+            "encoding": {
+              "x": {
+                "field": "x0",
+                "type": "quantitative",
+                "scale": {
+                  "domainMin": 1838,
+                  "nice": false,
+                  "zero": false
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "grid": false,
+                  "tickCount": 10
+                }
+              },
+              "x2": {
+                "field": "x1"
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    -700,
+                    400
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Ice gained or lost, billion tonnes a year",
+                  "values": [
+                    -600,
+                    -400,
+                    -200,
+                    0,
+                    200,
+                    400
+                  ]
+                }
+              },
+              "y2": {
+                "datum": 0
+              },
+              "color": {
+                "field": "kind",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Reconstructed, 1840 to 1985",
+                    "Models and satellites, since 1986"
+                  ],
+                  "range": [
+                    "#8b929d",
+                    "#111827"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "labelLimit": 320
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Ice gained or lost, billion tonnes",
+                  "format": ",.0f"
+                },
+                {
+                  "field": "e",
+                  "type": "quantitative",
+                  "title": "Error, plus or minus",
+                  "format": ",.0f"
+                },
+                {
+                  "field": "kind",
+                  "type": "nominal",
+                  "title": "Method"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#111827",
+              "strokeWidth": 0.8
+            },
+            "encoding": {
+              "y": {
+                "datum": 0
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "indexof([1996,2012,2019], datum.yr) >= 0"
+              },
+              {
+                "calculate": "datum.v > 0 ? datum.hi + 28 : datum.lo - 28",
+                "as": "ty"
+              },
+              {
+                "calculate": "toString(datum.yr)",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 11,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domainMin": 1838,
+                  "nice": false,
+                  "zero": false
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "grid": false,
+                  "tickCount": 10
+                }
+              },
+              "y": {
+                "field": "ty",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    -700,
+                    400
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Ice gained or lost, billion tonnes a year",
+                  "values": [
+                    -600,
+                    -400,
+                    -200,
+                    0,
+                    200,
+                    400
+                  ]
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "surface-and-coast",
+      "title": "Greenland loses about 470 billion tonnes of ice a year at the coast, and snowfall minus melt adds back only about 310 billion",
+      "description": "Averages for 1998 to 2025. The shaded gap is most of what the ice sheet loses each year. Melting underneath takes about another 24 billion tonnes.",
+      "resources": [
+        "greenland-ice-loss-by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 1986"
+          },
+          {
+            "calculate": "toNumber(datum.surface_gt)",
+            "as": "s"
+          },
+          {
+            "calculate": "toNumber(datum.coast_loss_gt)",
+            "as": "c"
+          },
+          {
+            "calculate": "min(datum.c, datum.s)",
+            "as": "low"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "area",
+              "color": "#e5e7eb",
+              "opacity": 0.8
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domainMin": 1986,
+                  "nice": false,
+                  "zero": false
+                },
+                "axis": {
+                  "title": null,
+                  "format": "d",
+                  "grid": false,
+                  "tickCount": 10
+                }
+              },
+              "y": {
+                "field": "c",
+                "type": "quantitative"
+              },
+              "y2": {
+                "field": "low"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "fold": [
+                  "c",
+                  "s"
+                ],
+                "as": [
+                  "k",
+                  "v"
+                ]
+              },
+              {
+                "calculate": "datum.k == 'c' ? 'Lost at the coast (icebergs and melting in the sea)' : 'Added at the surface (snowfall minus melt)'",
+                "as": "part"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "domainMin": 1986,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    620
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Billion tonnes of ice a year",
+                  "tickCount": 6
+                }
+              },
+              "color": {
+                "field": "part",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Lost at the coast (icebergs and melting in the sea)",
+                    "Added at the surface (snowfall minus melt)"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "labelLimit": 380,
+                  "symbolType": "stroke"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "part",
+                  "type": "nominal",
+                  "title": "Part"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Billion tonnes of ice",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "greenland-ice-loss-by-year",
+      "path": "data/greenland-ice-loss.csv",
+      "title": "Ice gained or lost by the Greenland ice sheet each year since 1840, with its parts and their errors",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "description": "How the figure was made: 'reconstruction' (1840 to 1985, estimated from weather records and ice cores, then adjusted to match the later figures) or 'models and satellites' (from 1986, weather models for the surface and measured ice speeds for the coast)."
+          },
+          {
+            "name": "change_gt",
+            "type": "number",
+            "description": "Ice gained (positive) or lost (negative) by the ice sheet over the year, billion tonnes. Equals surface_gt minus coast_loss_gt minus base_loss_gt."
+          },
+          {
+            "name": "change_error_gt",
+            "type": "number",
+            "description": "Error of the yearly change as given by the source, plus or minus, billion tonnes."
+          },
+          {
+            "name": "surface_gt",
+            "type": "number",
+            "description": "Snowfall minus melt and evaporation at the surface over the year, billion tonnes. Positive when more snow is added than runs off."
+          },
+          {
+            "name": "surface_error_gt",
+            "type": "number",
+            "description": "Error of the surface figure as given by the source, plus or minus, billion tonnes. Too small in years of heavy melt from 1986 (see the README)."
+          },
+          {
+            "name": "coast_loss_gt",
+            "type": "number",
+            "description": "Ice that flowed into the sea over the year, as icebergs or by melting where glaciers meet the water, billion tonnes. Positive means loss."
+          },
+          {
+            "name": "coast_loss_error_gt",
+            "type": "number",
+            "description": "Error of the coast figure as given by the source, plus or minus, billion tonnes."
+          },
+          {
+            "name": "base_loss_gt",
+            "type": "number",
+            "description": "Ice melted at the bottom of the ice sheet over the year, by heat from the ground, by friction and by meltwater running underneath, billion tonnes. Positive means loss."
+          },
+          {
+            "name": "base_loss_error_gt",
+            "type": "number",
+            "description": "Error of the base figure as given by the source, plus or minus, billion tonnes."
+          }
+        ]
+      }
+    }
+  ]
+}
