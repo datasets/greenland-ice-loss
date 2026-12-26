@@ -207,7 +207,8 @@
                 },
                 "legend": {
                   "orient": "top",
-                  "labelLimit": 320
+                  "labelLimit": 320,
+                  "columns": 1
                 }
               },
               "tooltip": [
@@ -447,7 +448,8 @@
                 "legend": {
                   "orient": "top",
                   "labelLimit": 380,
-                  "symbolType": "stroke"
+                  "symbolType": "stroke",
+                  "columns": 1
                 }
               },
               "tooltip": [
